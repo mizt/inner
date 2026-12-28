@@ -127,10 +127,15 @@ int main(int argc, char *argv[]) {
 			}
 		}
 		
-		NSMutableString *obj = [NSMutableString stringWithString:@""];
-		
+		NSMutableString *_inner = [NSMutableString stringWithString:@""];
+		NSMutableString *_outer = [NSMutableString stringWithString:@""];
+
 		for(unsigned int n=0; n<v.size(); n++) {
-			[obj appendString:[NSString stringWithFormat:@"v %0.4f %0.4f %0.4f\n",
+			[_inner appendString:[NSString stringWithFormat:@"v %0.4f %0.4f %0.4f\n",
+				v[n].x,v[n].y,v[n].z
+			]];
+			
+			[_outer appendString:[NSString stringWithFormat:@"v %0.4f %0.4f %0.4f\n",
 				v[n].x,v[n].y,v[n].z
 			]];
 		}
@@ -139,12 +144,17 @@ int main(int argc, char *argv[]) {
 			
 			if(inner.contains(f[n].x)&&inner.contains(f[n].y)&&inner.contains(f[n].z)) {
 				
-				[obj appendString:[NSString stringWithFormat:@"f %d %d %d\n",f[n].x+1,f[n].y+1,f[n].z+1]];
+				[_inner appendString:[NSString stringWithFormat:@"f %d %d %d\n",f[n].x+1,f[n].y+1,f[n].z+1]];
+			}
+			else {
+				[_outer appendString:[NSString stringWithFormat:@"f %d %d %d\n",f[n].x+1,f[n].y+1,f[n].z+1]];
+
 			}
 		}
 		
-		[obj writeToFile:@"./inner.obj" atomically:YES encoding:NSUTF8StringEncoding error:nil];
-		
+		[_inner writeToFile:@"./inner.obj" atomically:YES encoding:NSUTF8StringEncoding error:nil];
+		[_outer writeToFile:@"./outer.obj" atomically:YES encoding:NSUTF8StringEncoding error:nil];
+
 		v.clear();
 		f.clear();
 
